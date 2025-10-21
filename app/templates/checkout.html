@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block header %}
+  <h1>Checkout</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="post">
+    <div class="grid">
+      <div>
+        <label>Name {{ form.name(class='') }}</label>
+        {% for e in form.name.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>Email {{ form.email(class='') }}</label>
+        {% for e in form.email.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>Phone {{ form.phone(class='') }}</label>
+        {% for e in form.phone.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>Address Line 1 {{ form.address_line1(class='') }}</label>
+        {% for e in form.address_line1.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>Address Line 2 {{ form.address_line2(class='') }}</label>
+        {% for e in form.address_line2.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>City {{ form.city(class='') }}</label>
+        {% for e in form.city.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>State {{ form.state(class='') }}</label>
+        {% for e in form.state.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>Postal Code {{ form.postal_code(class='') }}</label>
+        {% for e in form.postal_code.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+      <div>
+        <label>Country {{ form.country(class='') }}</label>
+        {% for e in form.country.errors %}<small class="contrast">{{ e }}</small>{% endfor %}
+      </div>
+    </div>
+    <button type="submit">Place Order</button>
+  </form>
+{% endblock %}
