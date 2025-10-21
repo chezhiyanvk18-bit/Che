@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FULFILLED
+  CANCELLED
+}
+
+model ProductType {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id               Int          @id @default(autoincrement())
+  name             String
+  slug             String       @unique
+  description      String?
+  madeFrom         String?
+  compostableDays  Int?
+  priceCents       Int
+  currency         String       @default("USD")
+  stock            Int          @default(0)
+  imageUrl         String?
+  typeId           Int
+  type             ProductType  @relation(fields: [typeId], references: [id])
+  orderItems       OrderItem[]
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model Customer {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  phone        String?
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String?
+  postalCode   String
+  country      String
+  orders       Order[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Order {
+  id             Int          @id @default(autoincrement())
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  status         OrderStatus  @default(PENDING)
+  customerId     Int
+  customer       Customer     @relation(fields: [customerId], references: [id])
+  subtotalCents  Int
+  taxCents       Int          @default(0)
+  shippingCents  Int          @default(0)
+  totalCents     Int
+  currency       String       @default("USD")
+  items          OrderItem[]
+}
+
+model OrderItem {
+  id              Int      @id @default(autoincrement())
+  orderId         Int
+  order           Order    @relation(fields: [orderId], references: [id])
+  productId       Int
+  product         Product  @relation(fields: [productId], references: [id])
+  quantity        Int
+  unitPriceCents  Int
+  lineTotalCents  Int
+}
